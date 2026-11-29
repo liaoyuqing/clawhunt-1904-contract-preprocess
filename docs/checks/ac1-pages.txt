@@ -1,0 +1,8 @@
+# AC1 five-page DOCX -> five page rows and five PNGs
+# command: python -m pytest -q -s -k AC1
+# exit_code: 0
+AC1 pages=5 png=5 page_no=[1, 2, 3, 4, 5] size=1654x2339 text_layer=5
+.AC1 per_document_pages=[1, 1, 1, 1, 1] total_pages=5 total_png=5 distinct_images=5
+.AC1 hash_matches=5 sha256_prefix=6e3a93a633d3 keys=5
+...
+5 passed, 26 deselected in 10.96s

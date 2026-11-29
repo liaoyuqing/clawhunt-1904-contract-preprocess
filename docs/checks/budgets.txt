@@ -1,0 +1,10 @@
+# Budgets, image sources, binarised copy
+# command: python -m pytest -q -s -k BudgetsAndSources
+# exit_code: 0
+AC-budget error_code=preprocess_timeout rows=0
+.AC-budget warning=page 1 took 25.0s (threshold 20s)
+.AC-sources png_pages=1
+.AC-sources jpg_pages=1
+..AC-binarise preview=contracts/bin-copy/page-001.png binary=contracts/bin-copy/page-001-bin.png distinct_values=2
+.
+6 passed, 25 deselected in 3.65s

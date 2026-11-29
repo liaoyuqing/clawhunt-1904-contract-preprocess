@@ -1,0 +1,5 @@
+# HTTP adapter (multipart upload surface)
+# command: python -m pytest -q -s tests/test_api.py
+# exit_code: 0
+....
+4 passed in 3.36s

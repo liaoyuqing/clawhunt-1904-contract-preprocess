@@ -1,0 +1,27 @@
+# Full suite: python -m pytest -q -s
+# exit_code: 0
+....AC1 pages=5 png=5 page_no=[1, 2, 3, 4, 5] size=1654x2339 text_layer=5
+.AC1 per_document_pages=[1, 1, 1, 1, 1] total_pages=5 total_png=5 distinct_images=5
+.AC1 hash_matches=5 sha256_prefix=6e3a93a633d3 keys=5
+...AC2 fixture_skew_deg=3.000
+.AC2 detected_deg=3.013 applied_deg=3.013 residual_deg=0.000 residual_projection=0.000
+.AC2 clean_applied_deg=0.000
+.AC2 mild_detected_deg=-1.008 residual=0.000
+.AC2 extreme_detected_deg=-15.003 applied=0
+.AC2 tiny_detected_deg=-0.201 applied=0
+.AC3 rotated_deg=90 direction=cw diff_corrected=1.48 diff_uncorrected=32.66
+.AC3 cw=90/cw ccw=90/ccw
+.AC3 upside_down_rotated_deg=180
+.AC3 arbitrary_45_rotated_deg=0
+.AC3 no_correction_diff=32.80
+.AC4 run_counts=[5, 5, 5] duplicate_rows=0 physical_rows=5
+.AC4 stable_images=5 stable_ids=5
+..AC4 naive_insert_rows=15 vs upsert_rows=5
+.AC4 after_shrink_live=1 archived=5
+.AC-budget error_code=preprocess_timeout rows=0
+.AC-budget warning=page 1 took 25.0s (threshold 20s)
+.AC-sources png_pages=1
+.AC-sources jpg_pages=1
+..AC-binarise preview=contracts/bin-copy/page-001.png binary=contracts/bin-copy/page-001-bin.png distinct_values=2
+.
+31 passed in 96.62s (0:01:36)

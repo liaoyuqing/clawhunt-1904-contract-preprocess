@@ -1,0 +1,16 @@
+AC | item | expected | measured | evidence
+AC1 | page rows for a five-page DOCX | 5 | 5 | docs/checks/ac1-pages.txt
+AC1 | page PNGs in the bucket | 5 | 5 | docs/checks/ac1-pages.txt
+AC1 | page_no sequence | 1..5 | 1,2,3,4,5 | docs/checks/ac1-pages.txt
+AC2 | detected skew of the fixture | 3.000 | 3.013 | docs/checks/ac2-skew.txt
+AC2 | residual after correction | <0.5 | 0.000 | docs/checks/ac2-skew.txt
+AC2 | residual by independent projection search | <0.5 | 0.000 | docs/checks/ac2-skew.txt
+AC3 | rotated_deg stored | 90 | 90 | docs/checks/ac3-rotation.txt
+AC3 | rotation direction | cw or ccw | cw | docs/checks/ac3-rotation.txt
+AC4 | live rows after 3 runs | 5 | 5 | docs/checks/ac4-idempotent.txt
+AC4 | duplicate (contract_id,page_no) rows | 0 | 0 | docs/checks/ac4-idempotent.txt
+AC4 | pages with identical bytes across 3 runs | 5 | 5 | docs/checks/ac4-idempotent.txt
+extra | adaptive binarised copy exists | 1 per page | 5 | docs/checks/budgets.txt
+extra | per-page warning threshold (s) | 20 | 20 | docs/checks/budgets.txt
+extra | document budget (s) | 300 | 300 | docs/checks/budgets.txt
+extra | runs recorded | 3 | 3 | docs/checks/ac4-idempotent.txt
