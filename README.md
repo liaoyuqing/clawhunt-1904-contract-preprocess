@@ -24,7 +24,7 @@ app/contracts/preprocess/
   errors.py        领域异常与 error_code
 app/api.py         FastAPI 路由（multipart 上传 -> 预处理 -> JSON）
 migrations/        Alembic 初始迁移（含唯一约束）
-tests/             31 个用例覆盖 4 条 AC 与边界
+tests/             40 个用例覆盖 4 条 AC 与边界
 docs/checks/       实测日志（pytest 输出与机器可读状态表）
 tools/             样例与证据的生成脚本
 Dockerfile         LibreOffice + 开源中文字体 + OpenCV 运行时
@@ -34,7 +34,7 @@ Dockerfile         LibreOffice + 开源中文字体 + OpenCV 运行时
 
 ```bash
 python -m pip install -r requirements.txt
-python -m pytest -q                 # 全套，应输出 31 passed
+python -m pytest -q                 # 全套，应输出 40 passed
 python -m pytest -q -k AC1          # 单条验收标准
 uvicorn app.api:app --port 8000     # HTTP 入口
 ```
@@ -50,6 +50,7 @@ HTTP 入口：`POST /contracts/{contract_id}/preprocess`，multipart 字段名 `
 | AC | 断言 | 命令 | 证据 |
 |---|---|---|---|
 | 1 | 5 页 DOCX → 5 条 page + 5 张 PNG | `python -m pytest -q -k AC1` | `docs/checks/ac1-pages.txt` |
+| — | 真 LibreOfficeConverter 子进程链路 | `python -m pytest -q tests/test_converter.py` | `docs/checks/converter.txt` |
 | 2 | 倾斜 3° → 残余 < 0.5° | `python -m pytest -q -k AC2` | `docs/checks/ac2-skew.txt` |
 | 3 | 旋转 90° → `rotated_deg=90` | `python -m pytest -q -k AC3` | `docs/checks/ac3-rotation.txt` |
 | 4 | 重复 preprocess 页数不变 | `python -m pytest -q -k AC4` | `docs/checks/ac4-idempotent.txt` |
@@ -75,9 +76,13 @@ HTTP 入口：`POST /contracts/{contract_id}/preprocess`，multipart 字段名 `
 ## 5. 对接点与 mock 边界
 
 - **DOCX → PDF**：`DocxConverter` 协议的 `to_pdf(source, workdir) -> Path`。生产实现
-  `LibreOfficeConverter` 调本地 `soffice --headless --convert-to pdf`，`SOFFICE_BIN` 可指定路径。
-  测试注入 `StubDocxConverter`：它读 DOCX 的段落与分页符，用 reportlab 真排版出 PDF，
-  页数、分页与文本层都是真的，只是不经过 LibreOffice。换回 LibreOffice 不需要改调用方。
+  `LibreOfficeConverter` 调本地 `soffice --headless --convert-to pdf:writer_pdf_Export --outdir ...`，
+  `SOFFICE_BIN` 可指定路径，也接受 argv 前缀（便于用 `python tests/fixtures/fake_soffice.py` 顶替二进制）。
+  `tests/test_converter.py` 用这个 CLI 兼容替身**真实跑**生产类：argv 构造、子进程启动、退出码、
+  超时与产物发现都是真执行，`docs/checks/converter.txt` 是其输出。装好 LibreOffice 只需换二进制，
+  这个类一行不改。
+- **纯离线桩**：`StubDocxConverter` 读 DOCX 的段落与分页符用 reportlab 真排版出 PDF，供不装
+  LibreOffice 的机器跑完整流水线；页数、分页与文本层都是真的。
 - **对象存储**：`ObjectStore` 协议的 `put(key, bytes)` / `get(key)`。仓库内是本地文件实现，
   key 形如 `contracts/{contract_id}/page-001.png`，替换成对象存储不需要改记录写入。
 - **数据库**：`doc_contract_page` 的 DDL 与 Alembic 迁移都在仓库内；单测用内存 SQLite，

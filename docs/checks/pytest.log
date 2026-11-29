@@ -1,6 +1,10 @@
 # Full suite: python -m pytest -q -s
 # exit_code: 0
-....AC1 pages=5 png=5 page_no=[1, 2, 3, 4, 5] size=1654x2339 text_layer=5
+......CONVERT pdf_bytes=31184 pages=5 size=1654x2339
+.CONVERT failure_detail=3
+.CONVERT timeout_s=1
+....CONVERT pipeline_pages=5 source_kind=docx
+.AC1 pages=5 png=5 page_no=[1, 2, 3, 4, 5] size=1654x2339 text_layer=5
 .AC1 per_document_pages=[1, 1, 1, 1, 1] total_pages=5 total_png=5 distinct_images=5
 .AC1 hash_matches=5 sha256_prefix=edd452b0253e keys=5
 ...AC2 fixture_skew_deg=3.000
@@ -24,4 +28,4 @@
 .AC-sources jpg_pages=1
 ..AC-binarise preview=contracts/bin-copy/page-001.png binary=contracts/bin-copy/page-001-bin.png distinct_values=2
 .
-31 passed in 97.55s (0:01:37)
+40 passed in 76.05s (0:01:16)

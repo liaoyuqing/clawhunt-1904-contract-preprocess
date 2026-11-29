@@ -30,6 +30,12 @@
 | `TestBudgetsAndSources::test_jpg_source_is_a_single_page_document` | 输入形态：JPG 单页 |
 | `TestBudgetsAndSources::test_unsupported_source_type_is_rejected` | 输入形态：不支持的类型报 unsupported_source |
 | `TestBudgetsAndSources::test_binarised_copy_exists_and_differs_from_the_preview` | 二值化副本存在且仅 0/255 |
+| `tests/test_converter.py::test_converter_builds_a_soffice_compatible_argv` | 生产类 argv 与 soffice 命令行一致 |
+| `tests/test_converter.py::test_real_converter_run_produces_five_renderable_pages` | 生产类真跑子进程 → 5 页 PDF → 5 页图 |
+| `tests/test_converter.py::test_converter_propagates_a_non_zero_exit` | 生产类退出码传播为 convert_failed |
+| `tests/test_converter.py::test_converter_reports_a_timeout` | 生产类超时处理 |
+| `tests/test_converter.py::test_converter_without_a_binary_fails_before_starting` | 缺二进制时前置报错 |
+| `tests/test_converter.py::test_pipeline_with_the_real_converter_class` | 编排层驱动生产转换器得 5 页 |
 | `tests/test_api.py::test_upload_docx_returns_five_pages` | HTTP 入口：multipart 上传 5 页 DOCX |
 | `tests/test_api.py::test_upload_png_is_a_single_page` | HTTP 入口：PNG 单页 |
 | `tests/test_api.py::test_upload_unsupported_extension_is_rejected` | HTTP 入口：415 |

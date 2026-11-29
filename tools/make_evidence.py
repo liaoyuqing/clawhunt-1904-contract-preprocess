@@ -44,6 +44,10 @@ SELECTIONS = {
         "title": "Budgets, image sources, binarised copy",
         "args": ["-k", "BudgetsAndSources"],
     },
+    "converter.txt": {
+        "title": "Real LibreOfficeConverter driven through a local subprocess",
+        "args": ["tests/test_converter.py"],
+    },
     "api.txt": {
         "title": "HTTP adapter (multipart upload surface)",
         "args": ["tests/test_api.py"],
@@ -92,6 +96,9 @@ def write_states() -> str:
     from app.contracts.preprocess.skew import measure_skew
     from app.contracts.preprocess.storage import decode_png
     from app.contracts.preprocess.stub_convert import StubDocxConverter
+    from app.contracts.preprocess.convert import LibreOfficeConverter
+    from app.contracts.preprocess.errors import ConversionError
+    from app.contracts.preprocess.pages import render_pdf
     from tests.helpers import load_gray, reference_skew_deg
 
     fixtures = ROOT / "tests" / "fixtures"
@@ -141,6 +148,27 @@ def write_states() -> str:
             converter=converter,
             storage_root=bucket,
         )
+        import os
+        from tempfile import TemporaryDirectory as _TmpDir
+
+        fake = ROOT / "tests" / "fixtures" / "fake_soffice.py"
+        with _TmpDir(dir=handle) as conv_dir:
+            conv_work = Path(conv_dir)
+            conv_pdf = LibreOfficeConverter(binary=str(fake)).to_pdf(
+                fixtures / "contract_5page.docx", conv_work
+            )
+            conv_pages = len(render_pdf(conv_pdf, dpi=200))
+            os.environ["FAKE_SOFFICE_EXIT"] = "3"
+            try:
+                LibreOfficeConverter(binary=str(fake)).to_pdf(
+                    fixtures / "contract_5page.docx", conv_work / "fail"
+                )
+                conv_exit = -1
+            except ConversionError as exc:
+                conv_exit = int(exc.detail.get("returncode", -1))
+            finally:
+                os.environ.pop("FAKE_SOFFICE_EXIT", None)
+
         skew_row = fetch_pages(engine, "evidence-ac2")[0]
         corrected = cv2.cvtColor(
             decode_png((bucket / skew_row["image_key"]).read_bytes()), cv2.COLOR_RGB2GRAY
@@ -199,6 +227,14 @@ def write_states() -> str:
         )
         lines.append(
             "extra | runs recorded | 3 | %d | docs/checks/ac4-idempotent.txt" % len(runs)
+        )
+        lines.append(
+            "extra | converter: real subprocess PDF pages | 5 | %d | docs/checks/converter.txt"
+            % conv_pages
+        )
+        lines.append(
+            "extra | converter: exit code propagated | 3 | %d | docs/checks/converter.txt"
+            % conv_exit
         )
     (CHECKS / "ac-states.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return f"ac-states.log: {len(lines) - 1} state rows"

@@ -5,6 +5,7 @@ contract_03.docx | 37171 | 56cce33a31561ee5
 contract_04.docx | 37171 | 3d2b3514b168606c
 contract_05.docx | 37171 | cf25e25b9eb7be85
 contract_5page.docx | 37254 | edd452b0253e8ba5
+fake_soffice.py | 3654 | 7158b018952ac019
 scan_clean.png | 1499131 | 7e2d7d685bfbdc62
 scan_rotated_90deg.png | 1652598 | e07611bd85a36a98
 scan_skew_3deg.png | 1726812 | 1d53408b465e0099

@@ -8,4 +8,4 @@ AC2 fixture_skew_deg=3.000
 .AC2 extreme_detected_deg=-15.003 applied=0
 .AC2 tiny_detected_deg=-0.201 applied=0
 .
-6 passed, 25 deselected in 6.99s
+6 passed, 34 deselected in 25.12s

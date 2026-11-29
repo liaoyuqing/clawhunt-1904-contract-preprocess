@@ -1,0 +1,9 @@
+# Real LibreOfficeConverter driven through a local subprocess
+# command: python -m pytest -q -s tests/test_converter.py
+# exit_code: 0
+..CONVERT pdf_bytes=31184 pages=5 size=1654x2339
+.CONVERT failure_detail=3
+.CONVERT timeout_s=1
+....CONVERT pipeline_pages=5 source_kind=docx
+.
+9 passed in 9.10s

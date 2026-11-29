@@ -14,3 +14,5 @@ extra | adaptive binarised copy exists | 1 per page | 5 | docs/checks/budgets.tx
 extra | per-page warning threshold (s) | 20 | 20 | docs/checks/budgets.txt
 extra | document budget (s) | 300 | 300 | docs/checks/budgets.txt
 extra | runs recorded | 3 | 3 | docs/checks/ac4-idempotent.txt
+extra | converter: real subprocess PDF pages | 5 | 5 | docs/checks/converter.txt
+extra | converter: exit code propagated | 3 | 3 | docs/checks/converter.txt
