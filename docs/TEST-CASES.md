@@ -10,6 +10,7 @@
 | `TestAC1FivePageDocx::test_negative_control_double_pages_fails_the_count` | AC1 反向对照：切成 10 段则断言必红 |
 | `TestAC2Skew::test_fixture_is_really_skewed_by_three_degrees` | AC2 前提：样例确实是 3.000° |
 | `TestAC2Skew::test_three_degree_scan_residual_below_half_degree` | AC2：残差 < 0.5°（两条独立口径） |
+| `TestAC2Skew::test_dense_text_page_survives_several_small_angles` | AC2 主力：文字密集页在 -5/-3/-1.5/1.5/3/5 六个角度下残差均 <0.5（实测最差 0.000，投影口径 0.050） |
 | `TestAC2Skew::test_clean_page_is_not_rotated` | AC2 边界：0° 页不误转 |
 | `TestAC2Skew::test_one_degree_skew_is_detected_and_corrected` | AC2 边界：1° 可检出并纠正 |
 | `TestAC2Skew::test_extreme_skew_is_flagged_not_hard_rotated` | AC2 边界：≥10° 只标记不硬转 |

@@ -6,4 +6,4 @@
 .CONVERT timeout_s=1
 ....CONVERT pipeline_pages=5 source_kind=docx
 .
-9 passed in 9.10s
+9 passed in 4.66s

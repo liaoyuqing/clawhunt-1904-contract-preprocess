@@ -9,6 +9,7 @@
 .AC1 hash_matches=5 sha256_prefix=edd452b0253e keys=5
 ...AC2 fixture_skew_deg=3.000
 .AC2 detected_deg=3.013 applied_deg=3.013 residual_deg=0.000 residual_projection=0.000
+.AC2 dense_angles=[-5.0, -3.0, -1.5, 1.5, 3.0, 5.0] worst_residual=0.000 worst_projection=0.050
 .AC2 clean_applied_deg=0.000
 .AC2 mild_detected_deg=-1.008 residual=0.000
 .AC2 extreme_detected_deg=-15.003 applied=0
@@ -28,4 +29,4 @@
 .AC-sources jpg_pages=1
 ..AC-binarise preview=contracts/bin-copy/page-001.png binary=contracts/bin-copy/page-001-bin.png distinct_values=2
 .
-40 passed in 76.05s (0:01:16)
+41 passed in 173.89s (0:02:53)

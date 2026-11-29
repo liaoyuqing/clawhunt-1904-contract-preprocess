@@ -212,6 +212,47 @@ class TestAC2Skew:
             )
         )
 
+    def test_dense_text_page_survives_several_small_angles(
+        self, engine, storage, converter, tmp_path
+    ):
+        """Text-dense pages at six angles: residual stays under 0.5 every time.
+
+        This is the claim the acceptance criterion actually makes, tested on the
+        dense fixture (31 detected text lines) rather than on a sparse page, and
+        measured with the independent projection estimator as well.
+        """
+        upright = load_gray(CLEAN_SCAN.name)
+        angles = (-5.0, -3.0, -1.5, 1.5, 3.0, 5.0)
+        measured = []
+        for index, angle in enumerate(angles, start=1):
+            source = tmp_path / f"dense_{index}.png"
+            cv2.imwrite(str(source), rotate(upright, angle))
+            contract = f"ac2-dense-{index}"
+            run_preprocess(contract, source, engine, storage, converter)
+            row = fetch_pages(engine, contract)[0]
+            corrected = cv2.cvtColor(
+                stored_png(storage, row["image_key"]), cv2.COLOR_RGB2GRAY
+            )
+            residual = abs(measure_skew(corrected))
+            residual_projection = abs(reference_skew_deg(corrected))
+            measured.append((angle, row["skew_detected_deg"], residual, residual_projection))
+            # the stored angle is the *correction* that undoes the input rotation,
+            # so it has the opposite sign; compare magnitudes.
+            assert abs(abs(row["skew_detected_deg"]) - abs(angle)) < 0.3, (
+                f"input {angle} -> detected {row['skew_detected_deg']}"
+            )
+            assert row["skew_applied_deg"] != 0.0, f"{angle} was not corrected"
+            assert residual < 0.5, f"{angle}: residual={residual:.3f}"
+            assert residual_projection < 0.5, f"{angle}: projection residual={residual_projection:.3f}"
+
+        worst = max(item[2] for item in measured)
+        worst_projection = max(item[3] for item in measured)
+        assert worst < 0.5 and worst_projection < 0.5
+        print(
+            "AC2 dense_angles=%s worst_residual=%.3f worst_projection=%.3f"
+            % ([item[0] for item in measured], worst, worst_projection)
+        )
+
     def test_clean_page_is_not_rotated(self, engine, storage, converter):
         run_preprocess("ac2-clean", CLEAN_SCAN, engine, storage, converter)
         row = fetch_pages(engine, "ac2-clean")[0]

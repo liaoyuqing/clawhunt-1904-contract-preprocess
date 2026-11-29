@@ -24,7 +24,7 @@ app/contracts/preprocess/
   errors.py        领域异常与 error_code
 app/api.py         FastAPI 路由（multipart 上传 -> 预处理 -> JSON）
 migrations/        Alembic 初始迁移（含唯一约束）
-tests/             40 个用例覆盖 4 条 AC 与边界
+tests/             41 个用例覆盖 4 条 AC 与边界
 docs/checks/       实测日志（pytest 输出与机器可读状态表）
 tools/             样例与证据的生成脚本
 Dockerfile         LibreOffice + 开源中文字体 + OpenCV 运行时
@@ -33,8 +33,9 @@ Dockerfile         LibreOffice + 开源中文字体 + OpenCV 运行时
 ## 2. 运行
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pytest -q                 # 全套，应输出 40 passed
+python -m pip install -r requirements.txt   # 必须先装依赖
+python tools/check_env.py                   # 自检：解释器、LibreOffice、缺失模块
+python -m pytest -q                 # 全套，应输出 41 passed
 python -m pytest -q -k AC1          # 单条验收标准
 uvicorn app.api:app --port 8000     # HTTP 入口
 ```
@@ -54,6 +55,7 @@ HTTP 入口：`POST /contracts/{contract_id}/preprocess`，multipart 字段名 `
 | 2 | 倾斜 3° → 残余 < 0.5° | `python -m pytest -q -k AC2` | `docs/checks/ac2-skew.txt` |
 | 3 | 旋转 90° → `rotated_deg=90` | `python -m pytest -q -k AC3` | `docs/checks/ac3-rotation.txt` |
 | 4 | 重复 preprocess 页数不变 | `python -m pytest -q -k AC4` | `docs/checks/ac4-idempotent.txt` |
+| — | 转换器子进程链路 | `python -m pytest -q tests/test_converter.py` | `docs/checks/converter.txt` |
 
 `docs/checks/ac-states.log` 是同一批事实的机器可读版本（AC、状态项、期望值、实测值、证据文件），
 `docs/checks/pytest.log` 是整套的原始输出。所有日志由 `python tools/make_evidence.py` 现算重写，
@@ -94,6 +96,8 @@ HTTP 入口：`POST /contracts/{contract_id}/preprocess`，multipart 字段名 `
 - **200 DPI**：`pypdfium2` 的 `render(scale=dpi/72)`，A4 页输出约 1654×2339 像素。
 - **倾斜**：Otsu 墨迹掩膜取全部前景点，`cv2.minAreaRect` 角度折到 (-45, 45]；绝对值 ≤ 0.5° 不旋转，
   ≥ 10° 视为疑似横置只记录不硬转。`skew_detected_deg` 与 `skew_applied_deg` 分开存。
+  符号约定：两列都是「纠偏角」（把页面转回水平所需的旋转），与输入倾斜量大小相同、方向相反。
+  正文第 3 节第 2 条给出六个角度（-5/-3/-1.5/1.5/3/5）的实测残差，最差 0.000°，独立投影口径最差 0.050°。
 - **方向**：对 0/90/180/270 四个候选打分（行投影空白比 - 列投影空白比，加上左/右页边距离散度差），
   取最高分。`rotated_deg` 记 0/90/180；`rotation_direction` 另记源页被转的方向（`cw` / `ccw` / `flipped` / `none`），与施加的纠正是因为互为反向。
 - **幂等**：按 `(contract_id, page_no)` 唯一键；重复执行只更新，不插入。重新上传更短的文档时，

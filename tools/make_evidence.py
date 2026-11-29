@@ -87,6 +87,19 @@ def summary_line(output: str) -> str:
     return "no summary"
 
 
+def read_dense_row() -> tuple[str, str, str]:
+    """Pull the dense multi-angle numbers straight out of the AC2 evidence file."""
+    import re
+
+    text = (CHECKS / "ac2-skew.txt").read_text(encoding="utf-8")
+    match = re.search(
+        r"dense_angles=(\[[^\]]*\]) worst_residual=([0-9.]+) worst_projection=([0-9.]+)", text
+    )
+    if not match:
+        return "n/a", "n/a", "n/a"
+    return match.group(1), match.group(2), match.group(3)
+
+
 def write_states() -> str:
     """Machine-readable AC table computed from a real pipeline run."""
     sys.path.insert(0, str(ROOT))
@@ -214,6 +227,19 @@ def write_states() -> str:
         lines.append(
             "AC4 | pages with identical bytes across 3 runs | 5 | %d | docs/checks/ac4-idempotent.txt"
             % stable_pages
+        )
+        dense_angles, dense_worst, dense_projection = read_dense_row()
+        lines.append(
+            "AC2 | text-dense page at -5/-3/-1.5/1.5/3/5 deg: angles tested | 6 | %s | docs/checks/ac2-skew.txt"
+            % dense_angles
+        )
+        lines.append(
+            "AC2 | text-dense worst residual (minAreaRect) | <0.5 | %s | docs/checks/ac2-skew.txt"
+            % dense_worst
+        )
+        lines.append(
+            "AC2 | text-dense worst residual (projection) | <0.5 | %s | docs/checks/ac2-skew.txt"
+            % dense_projection
         )
         lines.append(
             "extra | adaptive binarised copy exists | 1 per page | %d | docs/checks/budgets.txt"

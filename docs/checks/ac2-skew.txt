@@ -3,9 +3,10 @@
 # exit_code: 0
 AC2 fixture_skew_deg=3.000
 .AC2 detected_deg=3.013 applied_deg=3.013 residual_deg=0.000 residual_projection=0.000
+.AC2 dense_angles=[-5.0, -3.0, -1.5, 1.5, 3.0, 5.0] worst_residual=0.000 worst_projection=0.050
 .AC2 clean_applied_deg=0.000
 .AC2 mild_detected_deg=-1.008 residual=0.000
 .AC2 extreme_detected_deg=-15.003 applied=0
 .AC2 tiny_detected_deg=-0.201 applied=0
 .
-6 passed, 34 deselected in 25.12s
+7 passed, 34 deselected in 21.92s

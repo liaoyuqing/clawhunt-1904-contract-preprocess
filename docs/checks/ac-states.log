@@ -10,6 +10,9 @@ AC3 | rotation direction | cw or ccw | cw | docs/checks/ac3-rotation.txt
 AC4 | live rows after 3 runs | 5 | 5 | docs/checks/ac4-idempotent.txt
 AC4 | duplicate (contract_id,page_no) rows | 0 | 0 | docs/checks/ac4-idempotent.txt
 AC4 | pages with identical bytes across 3 runs | 5 | 5 | docs/checks/ac4-idempotent.txt
+AC2 | text-dense page at -5/-3/-1.5/1.5/3/5 deg: angles tested | 6 | [-5.0, -3.0, -1.5, 1.5, 3.0, 5.0] | docs/checks/ac2-skew.txt
+AC2 | text-dense worst residual (minAreaRect) | <0.5 | 0.000 | docs/checks/ac2-skew.txt
+AC2 | text-dense worst residual (projection) | <0.5 | 0.050 | docs/checks/ac2-skew.txt
 extra | adaptive binarised copy exists | 1 per page | 5 | docs/checks/budgets.txt
 extra | per-page warning threshold (s) | 20 | 20 | docs/checks/budgets.txt
 extra | document budget (s) | 300 | 300 | docs/checks/budgets.txt
