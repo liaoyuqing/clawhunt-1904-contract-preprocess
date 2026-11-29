@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import sys
+import zipfile
 from pathlib import Path
 
 import cv2
@@ -134,6 +135,24 @@ def write_image(path: Path, array: np.ndarray) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
+def canonicalize_docx(path: Path) -> None:
+    """Rewrite the DOCX zip with fixed member timestamps.
+
+    python-docx stamps each archive member with the current time, so the same
+    content produces different bytes on every run. Pinning the timestamps makes
+    the committed fixtures byte-stable and lets --check detect real drift.
+    """
+    FIXED = (1980, 1, 1, 0, 0, 0)
+    with zipfile.ZipFile(path) as source:
+        members = [(info.filename, source.read(info.filename)) for info in source.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as target:
+        for name, payload in members:
+            info = zipfile.ZipInfo(name, date_time=FIXED)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            target.writestr(info, payload)
+
+
 def build_all() -> dict[str, str]:
     digests: dict[str, str] = {}
     digests["scan_skew_3deg.png"] = write_image(FIXTURES / "scan_skew_3deg.png", build_skewed())
@@ -143,6 +162,7 @@ def build_all() -> dict[str, str]:
     digests["scan_clean.png"] = write_image(FIXTURES / "scan_clean.png", build_clean())
     docx_path = FIXTURES / "contract_5page.docx"
     build_docx(docx_path, pages=5)
+    canonicalize_docx(docx_path)
     digests["contract_5page.docx"] = hashlib.sha256(docx_path.read_bytes()).hexdigest()[:16]
     return digests
 

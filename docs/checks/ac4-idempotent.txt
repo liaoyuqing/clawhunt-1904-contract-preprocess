@@ -6,4 +6,4 @@ AC4 run_counts=[5, 5, 5] duplicate_rows=0 physical_rows=5
 ..AC4 naive_insert_rows=15 vs upsert_rows=5
 .AC4 after_shrink_live=1 archived=5
 .
-5 passed, 26 deselected in 40.41s
+5 passed, 26 deselected in 25.10s

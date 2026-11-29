@@ -7,4 +7,4 @@ AC3 rotated_deg=90 direction=cw diff_corrected=1.48 diff_uncorrected=32.66
 .AC3 arbitrary_45_rotated_deg=0
 .AC3 no_correction_diff=32.80
 .
-5 passed, 26 deselected in 19.09s
+5 passed, 26 deselected in 5.87s

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from tools.make_fixtures import CLAUSES, FIXTURES, TITLE
+from tools.make_fixtures import CLAUSES, FIXTURES, TITLE, canonicalize_docx
 
 
 def build_one(path: Path, index: int) -> None:
@@ -20,6 +20,7 @@ def build_one(path: Path, index: int) -> None:
         document.add_paragraph(clause)
     path.parent.mkdir(parents=True, exist_ok=True)
     document.save(str(path))
+    canonicalize_docx(path)
 
 
 def build_all() -> list[Path]:
